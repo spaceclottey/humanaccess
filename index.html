@@ -79,13 +79,30 @@
 
     .ha-created {
       margin: 0;
-      padding: 1rem 1.5rem 4rem;
+      padding: 1rem 1.5rem 0;
       text-align: center;
       font-size: 0.85rem;
       color: var(--text);
     }
-    .ha-created a { color: inherit; text-decoration: none; }
-    .ha-created a:hover { color: #fb0200; }
+    .ha-name {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #000;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a.ha-name:hover { color: #fb0200; }
+
+    .ha-social {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+    .ha-social a { display: inline-flex; color: #000; }
+    .ha-social a:hover { color: #fb0200; }
+    .ha-social svg { width: 24px; height: 24px; display: block; }
 
     @media (max-width: 720px) {
       .ha-page h1 { padding-top: 4.5rem; }
@@ -127,7 +144,16 @@
       </div>
     </section>
 
-    <p class="ha-created">Created by <a href="https://spaceclottey.com">Space Lutterodt-Clottey</a> &amp; Alexander Kauffman</p>
+    <p class="ha-created">Created by <a class="ha-name" href="https://spaceclottey.com">Space Lutterodt-Clottey</a> &amp; <span class="ha-name">Alexander Kauffman</span></p>
+
+    <nav class="ha-social" aria-label="Human Access elsewhere">
+      <a href="https://www.youtube.com/channel/UCUFyCvH64ZFYbNB_UyOy6Uw" target="_blank" rel="noopener" aria-label="Human Access on YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 4.5h12A4.5 4.5 0 0 1 22.5 9v6a4.5 4.5 0 0 1-4.5 4.5H6A4.5 4.5 0 0 1 1.5 15V9A4.5 4.5 0 0 1 6 4.5ZM10 8.6v6.8l5.8-3.4Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/humanaccess_series/" target="_blank" rel="noopener" aria-label="Human Access on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
   </main>
 
   <script>
