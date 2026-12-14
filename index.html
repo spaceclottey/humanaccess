@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#ffffff">
   <title>Human Access</title>
   <meta name="description" content="Human Access, an animated series by Space Lutterodt-Clottey. Episode 5 is the AI advocacy episode.">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -14,32 +14,27 @@
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="stylesheet" href="style.css">
   <style>
-    .ha-page { position: relative; }
-    .ha-page .back-link { position: absolute; }
+    :root {
+      --bg: #fff;
+      --text: #111;
+      --muted: #777;
+      --border: rgba(0, 0, 0, 0.1);
+    }
+    html, body {
+      font-family: Monaco, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    }
+    .project-info p { color: #333; }
 
-    .ha-showcase {
+    .ha-page h1 {
       max-width: 960px;
       margin: 0 auto;
-      padding: 6rem 1.5rem 3rem;
-    }
-    .ha-kicker {
-      margin: 0 0 0.75rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: lowercase;
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      text-align: center;
-    }
-    .ha-showcase h1 {
-      margin: 0 0 2.25rem;
+      padding: 6rem 1.5rem 0;
       font-size: clamp(2rem, 5vw, 3.25rem);
       font-weight: 500;
       letter-spacing: -0.02em;
       line-height: 1.1;
       text-align: center;
     }
-    .ha-showcase .project-info { max-width: 720px; }
 
     /* 16:9 embed wrapper; holds either an iframe or the "coming soon" card */
     .ha-embed {
@@ -72,16 +67,7 @@
     .ha-series {
       max-width: 960px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 5rem;
-    }
-    .ha-series h2 {
-      margin: 0 0 2.5rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: lowercase;
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      text-align: center;
+      padding: 3rem 1.5rem 3rem;
     }
     .ha-grid {
       display: grid;
@@ -91,8 +77,18 @@
     .ha-grid .project-info { padding-top: 0.9rem; }
     .ha-grid .project-info h3 { font-size: 1.15rem; }
 
+    .ha-created {
+      margin: 0;
+      padding: 1rem 1.5rem 4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .ha-created a,
+    .ha-created a:hover { color: inherit; text-decoration: none; }
+
     @media (max-width: 720px) {
-      .ha-showcase { padding-top: 4.5rem; }
+      .ha-page h1 { padding-top: 4.5rem; }
       .ha-grid { grid-template-columns: 1fr; gap: 2.25rem; }
     }
   </style>
@@ -100,22 +96,9 @@
 <body class="ha-page">
 
   <main>
-    <section class="ha-showcase">
-      <h1>Human Access</h1>
-
-      <p class="ha-kicker">featured episode</p>
-      <div class="ha-embed" data-ep="5" data-title="Human Access Ep. 5: Optical Collusion"></div>
-
-      <div class="project-info">
-        <h3>Episode 5 · Optical Collusion</h3>
-        <p class="meta">2026-12-01</p>
-        <p>Tenny and Kass have a conversation with a box.</p>
-        <p><em>Thank you to Austin Chen, Keri Warr, Samuel Ratnam, Joel Kuwahara, Cressida Massey-Cook, and Zander K for helping fund this episode.</em></p>
-      </div>
-    </section>
+    <h1>Human Access</h1>
 
     <section class="ha-series">
-      <h2>the full series</h2>
       <div class="ha-grid">
         <article>
           <div class="ha-embed" data-ep="1" data-title="Human Access Ep. 1: Pilot Study"></div>
@@ -143,11 +126,9 @@
         </article>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <p><a class="email-link" href="https://spaceclottey.com/contact.html">space [at] spaceclottey.com</a></p>
-  </footer>
+    <p class="ha-created">Created by <a href="https://spaceclottey.com">Space Lutterodt-Clottey</a> &amp; Alexander Kauffman.</p>
+  </main>
 
   <script>
     // YouTube video IDs (the part after "watch?v=" or "youtu.be/").
