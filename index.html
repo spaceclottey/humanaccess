@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Human Access</title>
+  <meta name="description" content="Human Access, an animated series by Space Lutterodt-Clottey. Episode 5 is the AI advocacy episode.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ha-page { position: relative; }
+    .ha-page .back-link { position: absolute; }
+
+    .ha-showcase {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6rem 1.5rem 3rem;
+    }
+    .ha-kicker {
+      margin: 0 0 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: lowercase;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      text-align: center;
+    }
+    .ha-showcase h1 {
+      margin: 0 0 2.25rem;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .ha-showcase .project-info { max-width: 720px; }
+
+    /* 16:9 embed wrapper; holds either an iframe or the "coming soon" card */
+    .ha-embed {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #111;
+      overflow: hidden;
+    }
+    .ha-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .ha-soon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+    }
+
+    .ha-series {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+    .ha-series h2 {
+      margin: 0 0 2.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: lowercase;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      text-align: center;
+    }
+    .ha-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 1.75rem;
+    }
+    .ha-grid .project-info { padding-top: 0.9rem; }
+    .ha-grid .project-info h3 { font-size: 1.15rem; }
+
+    @media (max-width: 720px) {
+      .ha-showcase { padding-top: 4.5rem; }
+      .ha-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    }
+  </style>
+</head>
+<body class="ha-page">
+
+  <main>
+    <section class="ha-showcase">
+      <h1>Human Access</h1>
+
+      <p class="ha-kicker">featured episode</p>
+      <div class="ha-embed" data-ep="5" data-title="Human Access Ep. 5: Optical Collusion"></div>
+
+      <div class="project-info">
+        <h3>Episode 5 · Optical Collusion</h3>
+        <p class="meta">2026-12-01</p>
+        <p>Tenny and Kass have a conversation with a box.</p>
+        <p><em>Thank you to Austin Chen, Keri Warr, Samuel Ratnam, Joel Kuwahara, Cressida Massey-Cook, and Zander K for helping fund this episode.</em></p>
+      </div>
+    </section>
+
+    <section class="ha-series">
+      <h2>the full series</h2>
+      <div class="ha-grid">
+        <article>
+          <div class="ha-embed" data-ep="1" data-title="Human Access Ep. 1: Pilot Study"></div>
+          <div class="project-info"><h3>Episode 1 · Pilot Study</h3><p class="meta">2026-10-22</p></div>
+        </article>
+        <article>
+          <div class="ha-embed" data-ep="2" data-title="Human Access Ep. 2: Somatic Sentence"></div>
+          <div class="project-info"><h3>Episode 2 · Somatic Sentence</h3><p class="meta">2026-11-03</p></div>
+        </article>
+        <article>
+          <div class="ha-embed" data-ep="3" data-title="Human Access Ep. 3: Dialectical Mark-Ism"></div>
+          <div class="project-info"><h3>Episode 3 · Dialectical Mark-Ism</h3><p class="meta">2026-11-17</p></div>
+        </article>
+        <article>
+          <div class="ha-embed" data-ep="4" data-title="Human Access Ep. 4: Enamel Anomaly"></div>
+          <div class="project-info"><h3>Episode 4 · Enamel Anomaly</h3><p class="meta">2026-12-01</p></div>
+        </article>
+        <article>
+          <div class="ha-embed" data-ep="5" data-title="Human Access Ep. 5: Optical Collusion"></div>
+          <div class="project-info"><h3>Episode 5 · Optical Collusion</h3><p class="meta">2026-12-01</p></div>
+        </article>
+        <article>
+          <div class="ha-embed" data-ep="6" data-title="Human Access Ep. 6: Burn Doubt"></div>
+          <div class="project-info"><h3>Episode 6 · Burn Doubt</h3><p class="meta">2026-12-08</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a class="email-link" href="https://spaceclottey.com/contact.html">space [at] spaceclottey.com</a></p>
+  </footer>
+
+  <script>
+    // YouTube video IDs (the part after "watch?v=" or "youtu.be/").
+    // Any ID still starting with "TODO" shows a "video coming soon" card.
+    const VIDEO_IDS = {
+      1: "VfFK-lkqNyE",
+      2: "h_Yn00rHohU",
+      3: "woOL0xKoA88",
+      4: "gWCx2-9jLg0",
+      5: "Z0qPlnka3wI",
+      6: "olpLM1vubIE",
+    };
+
+    document.querySelectorAll('.ha-embed').forEach(box => {
+      const id = VIDEO_IDS[box.dataset.ep] || '';
+      if (!id || id.startsWith('TODO')) {
+        const soon = document.createElement('div');
+        soon.className = 'ha-soon';
+        soon.textContent = 'coming soon';
+        box.appendChild(soon);
+        return;
+      }
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      iframe.title = box.dataset.title;
+      iframe.loading = 'lazy';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(iframe);
+    });
+  </script>
+</body>
+</html>
