@@ -149,7 +149,7 @@ a.ha-name:hover { color: #fb0200; }
   text-wrap: balance;
 }
 .ha-episode .project-info { padding-top: 1.1rem; }
-.ha-episode .ha-blurb { max-width: 720px; margin: 0.9rem 0 0; font-size: 0.95rem; line-height: 1.65; }
+.ha-episode .ha-blurb { max-width: none; margin: 0.6rem 0 0; font-size: 0.95rem; line-height: 1.65; }
 
 @media (max-width: 720px) {
   /* Episode number and title on separate lines, without the dot */
