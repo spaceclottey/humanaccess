@@ -1,0 +1,151 @@
+:root {
+  --bg: #fff;
+  --text: #111;
+  --muted: #777;
+  --border: rgba(0, 0, 0, 0.1);
+}
+html, body {
+  font-family: Monaco, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+.project-info p { color: #333; }
+
+.ha-page h1 {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+}
+.ha-logo {
+  display: block;
+  margin: 0 auto;
+  width: 550px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ha-about {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 16:9 embed wrapper; holds either an iframe or the "coming soon" card */
+.ha-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #111;
+  overflow: hidden;
+}
+.ha-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ha-soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+
+.ha-series {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 3rem;
+}
+.ha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.75rem;
+}
+.ha-grid .project-info { padding-top: 0.9rem; }
+.ha-grid .project-info h3 { font-size: 1.15rem; }
+.ha-grid .ha-blurb { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.6; }
+
+.ha-foot {
+  padding: 1rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.ha-created {
+  grid-column: 2;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.ha-name {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #000;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+a.ha-name:hover { color: #fb0200; }
+
+.ha-social {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ha-social a { display: inline-flex; color: #000; }
+.ha-social a:hover { color: #fb0200; }
+.ha-social svg { width: 24px; height: 24px; display: block; }
+
+@media (max-width: 720px) {
+  .ha-page h1 { padding-top: 1.5rem; }
+  .ha-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .ha-foot { grid-template-columns: 1fr; row-gap: 1.25rem; }
+  .ha-created, .ha-social { grid-column: 1; }
+  .ha-social { justify-self: center; }
+}
+
+/* Links from the grid to the episode pages */
+.ha-grid h3 a { color: inherit; text-decoration: none; }
+.ha-grid h3 a:hover { color: #fb0200; }
+
+/* Episode pages (/1 to /6) */
+.ha-home {
+  display: block;
+  width: 240px;
+  max-width: 60%;
+  margin: 0 auto;
+  padding-top: 2rem;
+}
+.ha-episode {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+.ha-page .ha-episode h1 {
+  max-width: none;
+  margin: 0 0 0.35rem;
+  padding: 1.25rem 0 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-align: left;
+}
+.ha-episode .project-info { padding-top: 0; }
+.ha-episode .ha-blurb { max-width: 720px; margin: 0.9rem 0 0; font-size: 0.95rem; line-height: 1.65; }
