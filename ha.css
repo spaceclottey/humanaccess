@@ -155,3 +155,55 @@ a.ha-name:hover { color: #fb0200; }
   /* Episode number and title on separate lines, without the dot */
   .ha-dot { display: block; height: 0; overflow: hidden; }
 }
+
+/* Credits page (/credits) */
+.ha-credits {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.ha-page .ha-credits h1 {
+  padding: 0;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+}
+.ha-credits section { margin-top: 3rem; }
+.ha-credits h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-align: center;
+  color: #fb0200;
+}
+.ha-credits h3 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+}
+.ha-credits dl { margin: 0; }
+.ha-credits dl div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2rem;
+  margin-bottom: 0.5rem;
+}
+.ha-credits dt { grid-column: 1; grid-row: 1 / span 20; text-align: right; color: var(--muted); }
+.ha-credits dd { grid-column: 2; margin: 0; }
+.ha-credits ul { margin: 0; padding: 0; list-style: none; text-align: center; }
+
+.ha-more {
+  grid-column: 1;
+  justify-self: start;
+  font-size: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+}
+.ha-more:hover { color: #fb0200; }
+@media (max-width: 720px) {
+  .ha-credits { padding-left: 1rem; padding-right: 1rem; font-size: 0.8rem; }
+  /* Name column fits the longest name, so no name breaks across lines */
+  .ha-credits dl div { grid-template-columns: 1fr 23.5ch; column-gap: 0.9rem; }
+  .ha-more { justify-self: center; }
+}
