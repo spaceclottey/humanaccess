@@ -1,7 +1,7 @@
 // YouTube video IDs (the part after "watch?v=" or "youtu.be/").
 // Any ID still starting with "TODO" shows a "video coming soon" card.
 const VIDEO_IDS = {
-  1: "VfFK-lkqNyE",
+  1: "Fc5wpWeTr3s",
   2: "h_Yn00rHohU",
   3: "8tz-ZgdbNLA",
   4: "gWCx2-9jLg0",
