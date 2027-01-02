@@ -19,12 +19,40 @@ document.querySelectorAll('.ha-embed').forEach(box => {
     box.appendChild(soon);
     return;
   }
-  const iframe = document.createElement('iframe');
-  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-  iframe.title = box.dataset.title;
-  if (box.dataset.ep !== 'trailer') iframe.loading = 'lazy';
-  iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-  box.appendChild(iframe);
+  // Our own still and play button; YouTube only loads once it's clicked.
+  const btn = document.createElement('button');
+  btn.className = 'yt-facade';
+  btn.setAttribute('aria-label', `Play ${box.dataset.title}`);
+  const img = document.createElement('img');
+  img.className = 'yt-thumb';
+  img.alt = '';
+  if (box.dataset.ep !== 'trailer') img.loading = 'lazy';
+  // YouTube sends a tiny grey picture when there's no large still
+  img.addEventListener('load', () => {
+    if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  }, { once: true });
+  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  const icon = document.createElement('span');
+  icon.className = 'yt-play';
+  btn.append(img, icon);
+  if (box.dataset.ep === 'trailer') {
+    const label = document.createElement('span');
+    label.className = 'yt-label';
+    label.textContent = 'trailer';
+    btn.append(label);
+  }
+  btn.addEventListener('click', () => {
+    // Starting one video pauses whatever else is playing
+    document.querySelectorAll('.ha-embed iframe').forEach(f =>
+      f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*'));
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1`;
+    iframe.title = box.dataset.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(iframe);
+    iframe.focus();
+  });
+  box.appendChild(btn);
 });
