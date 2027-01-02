@@ -27,6 +27,14 @@ html, body {
   height: auto;
 }
 
+/* Home page: smaller logo, so the trailer shows without scrolling */
+.ha-logo-home { width: 320px; }
+.ha-trailer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 0;
+}
+
 .ha-about {
   max-width: 640px;
   margin: 0 auto;

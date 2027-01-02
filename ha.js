@@ -1,6 +1,7 @@
 // YouTube video IDs (the part after "watch?v=" or "youtu.be/").
 // Any ID still starting with "TODO" shows a "video coming soon" card.
 const VIDEO_IDS = {
+  trailer: "-M9BoAjQBAo",
   1: "_cMsQwAW4QE",
   2: "h_Yn00rHohU",
   3: "8tz-ZgdbNLA",
@@ -21,7 +22,7 @@ document.querySelectorAll('.ha-embed').forEach(box => {
   const iframe = document.createElement('iframe');
   iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
   iframe.title = box.dataset.title;
-  iframe.loading = 'lazy';
+  if (box.dataset.ep !== 'trailer') iframe.loading = 'lazy';
   iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
