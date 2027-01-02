@@ -300,3 +300,18 @@ a.ha-name:hover { color: #fb0200; }
   .pol-group { width: 100%; }
   .pol-row { row-gap: 3rem; }
 }
+
+/* Trailer page (/trailer): only the video, as big as the window allows */
+.ha-trailer-only {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+.ha-trailer-only .ha-embed {
+  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100vw, calc(100svh * 16 / 9));
+}
+@media (min-width: 721px) and (min-height: 500px) {
+  .ha-trailer-only .ha-embed { width: min(100vw - 6rem, (100svh - 6rem) * 16 / 9); }
+}
