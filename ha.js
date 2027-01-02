@@ -38,7 +38,7 @@ document.querySelectorAll('.ha-embed').forEach(box => {
   if (box.dataset.ep === 'trailer') {
     const label = document.createElement('span');
     label.className = 'yt-label';
-    label.textContent = 'trailer';
+    label.textContent = 'Trailer';
     btn.append(label);
   }
   btn.addEventListener('click', () => {
